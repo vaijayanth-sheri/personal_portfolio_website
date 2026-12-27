@@ -25,7 +25,3 @@ export default async function handler(request) {
     env: process.env,
   });
 }
-
-export const config = {
-  path: '/api/gideon/chat',
-};

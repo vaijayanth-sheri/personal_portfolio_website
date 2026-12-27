@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Files that must never be indexed into Gideon's public retrieval corpus
 const EXCLUDED_FILES = new Set([
@@ -127,7 +129,22 @@ async function walkMarkdownFiles(dir, rootDir) {
 
 export function resolveKnowledgeRoot(customRoot) {
   if (customRoot) return customRoot;
-  return path.resolve(process.cwd(), 'gideon-knowledge');
+
+  const moduleDir = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    path.resolve(process.cwd(), 'gideon-knowledge'),
+    path.resolve(moduleDir, '../../gideon-knowledge'),
+    path.resolve(moduleDir, '../../../gideon-knowledge'),
+    path.resolve('/var/task', 'gideon-knowledge'),
+  ];
+
+  for (const dir of candidates) {
+    if (fsSync.existsSync(dir)) {
+      return dir;
+    }
+  }
+
+  return candidates[0];
 }
 
 /**

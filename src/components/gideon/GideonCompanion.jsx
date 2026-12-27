@@ -24,8 +24,8 @@ const GideonCompanion = () => {
     positionRef,
     handleCharacterClick,
     handleCloseChat,
-    handleSelectTopic,
-    handleNavigateTopic,
+    handleSendMessage,
+    handleClearError,
     handleResetChat,
   } = useGideon();
 
@@ -70,13 +70,15 @@ const GideonCompanion = () => {
       {/* Interaction panel */}
       <GideonChatPanel
         isOpen={interaction.isOpen}
+        isLoading={interaction.isLoading}
+        error={interaction.error}
         messages={interaction.messages}
-        topics={interaction.topics}
+        starters={interaction.starters}
         activeZone={activeZone}
         isMobile={viewport.isMobile}
         anchorSide={anchorSide}
-        onSelectTopic={handleSelectTopic}
-        onNavigate={handleNavigateTopic}
+        onSendMessage={handleSendMessage}
+        onClearError={handleClearError}
         onReset={handleResetChat}
         onClose={handleCloseChat}
         onDisableGideon={() => setEnabled(false)}

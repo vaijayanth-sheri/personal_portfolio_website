@@ -35,9 +35,10 @@ export function useGideon() {
   const [bubbleText, setBubbleText] = useState(null);
   const [interaction, setInteraction] = useState(() => ({
     isOpen: false,
+    isLoading: false,
+    error: null,
     messages: [],
-    activeTopicId: null,
-    topics: [],
+    starters: [],
   }));
 
   // Direct DOM ref for zero-re-render GPU-accelerated movement transforms
@@ -45,6 +46,8 @@ export function useGideon() {
   const positionRef = useRef({ x: 0, y: 0 });
   const viewportRef = useRef(viewport);
   viewportRef.current = viewport;
+  const activeZoneRef = useRef(activeZone);
+  activeZoneRef.current = activeZone;
 
   const engineRef = useRef(null);
   const animRef = useRef(null);
@@ -62,7 +65,7 @@ export function useGideon() {
     });
   }, []);
 
-  // Initialize InteractionManager once
+  // Initialize InteractionManager once (independent of V1 movement engine)
   useEffect(() => {
     const manager = new InteractionManager({
       onNavigate: (route) => {
@@ -78,6 +81,7 @@ export function useGideon() {
 
     return () => {
       unsub();
+      manager.destroy();
     };
   }, [navigate]);
 
@@ -184,16 +188,14 @@ export function useGideon() {
     engineRef.current?.exitInteraction();
   }, []);
 
-  const handleSelectTopic = useCallback((topicId) => {
-    interactionRef.current?.selectTopic(topicId);
+  const handleSendMessage = useCallback((text) => {
+    interactionRef.current?.sendMessage(text, {
+      activeZone: activeZoneRef.current,
+    });
   }, []);
 
-  const handleNavigateTopic = useCallback((route) => {
-    interactionRef.current?.navigateTo(route);
-    if (viewportRef.current.isMobile) {
-      interactionRef.current?.close();
-      engineRef.current?.exitInteraction();
-    }
+  const handleClearError = useCallback(() => {
+    interactionRef.current?.clearError();
   }, []);
 
   const handleResetChat = useCallback(() => {
@@ -220,8 +222,8 @@ export function useGideon() {
     positionRef,
     handleCharacterClick,
     handleCloseChat,
-    handleSelectTopic,
-    handleNavigateTopic,
+    handleSendMessage,
+    handleClearError,
     handleResetChat,
   };
 }

@@ -2,6 +2,17 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["gideon-knowledge/**"]
+
+[[redirects]]
+  from = "/api/gideon/chat"
+  to = "/.netlify/functions/gideon-chat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

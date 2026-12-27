@@ -1,29 +1,40 @@
-import React, { useEffect, useRef } from 'react';
-import { FaTimes, FaRedo, FaEyeSlash, FaArrowRight, FaLock } from 'react-icons/fa';
+import React, { useEffect, useRef, useState } from 'react';
+import { FaTimes, FaRedo, FaEyeSlash, FaPaperPlane } from 'react-icons/fa';
 import { GIDEON_AVATAR } from '../../gideon/animation/spriteConfig';
-import { GIDEON_INTRO } from '../../gideon/engine/InteractionManager';
+import { MAX_VISITOR_MESSAGE_LENGTH } from '../../gideon/chat/conversationController';
+import GideonMessageContent from './GideonMessageContent';
 import styles from './GideonChatPanel.module.css';
 
 const GideonChatPanel = ({
   isOpen,
+  isLoading,
+  error,
   messages,
-  topics,
+  starters,
   activeZone,
   isMobile,
   anchorSide = 'right',
-  onSelectTopic,
-  onNavigate,
+  onSendMessage,
+  onClearError,
   onReset,
   onClose,
   onDisableGideon,
 }) => {
+  const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen && messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  }, [isOpen, messages]);
+  }, [isOpen, messages, isLoading]);
+
+  useEffect(() => {
+    if (isOpen && !isMobile) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen, isMobile]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -44,11 +55,29 @@ const GideonChatPanel = ({
       ? styles.panelRight
       : styles.panelLeft;
 
+  const hasConversationStarted = messages.length > 1;
+  const trimmedLength = inputValue.trim().length;
+  const remainingChars = MAX_VISITOR_MESSAGE_LENGTH - inputValue.length;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!trimmedLength || isLoading) return;
+    const toSend = inputValue;
+    setInputValue('');
+    onSendMessage(toSend);
+  };
+
+  const handleStarterClick = (label) => {
+    if (isLoading) return;
+    setInputValue('');
+    onSendMessage(label);
+  };
+
   return (
     <section
       className={`${styles.panel} ${sideClass}`}
       role="dialog"
-      aria-label="Gideon Portfolio Guide"
+      aria-label="Gideon Portfolio Companion Chat"
       aria-modal="false"
       data-gideon-protected="true"
     >
@@ -62,7 +91,7 @@ const GideonChatPanel = ({
           <div className={styles.titleBlock}>
             <h3 className={styles.name}>Gideon</h3>
             <span className={styles.subtitle}>
-              Portfolio Guide · {activeZone}
+              Portfolio Companion · {activeZone}
             </span>
           </div>
         </div>
@@ -98,9 +127,6 @@ const GideonChatPanel = ({
         </div>
       </div>
 
-      {/* Intro description */}
-      <p className={styles.intro}>{GIDEON_INTRO}</p>
-
       {/* Conversation feed */}
       <div className={styles.messages} role="log" aria-live="polite">
         {messages.map((msg) => (
@@ -109,20 +135,25 @@ const GideonChatPanel = ({
             className={msg.sender === 'visitor' ? styles.msgVisitor : styles.msgGideon}
           >
             <div className={styles.msgBubble}>
-              {msg.text.split('\n').map((line, idx) => (
-                <p key={idx} className={styles.msgLine}>
-                  {line}
-                </p>
-              ))}
-              {msg.action && (
-                <button
-                  type="button"
-                  className={styles.routeBtn}
-                  onClick={() => onNavigate(msg.action.route)}
-                >
-                  <span>{msg.action.label}</span>
-                  <FaArrowRight />
-                </button>
+              {msg.isStreaming && !msg.text ? (
+                <div className={styles.typingIndicator} aria-label="Gideon is thinking">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              ) : (
+                <GideonMessageContent text={msg.text} />
+              )}
+
+              {!msg.isStreaming && msg.sources && msg.sources.length > 0 && (
+                <div className={styles.sourcesRow} aria-label="Knowledge sources">
+                  <span className={styles.sourcesLabel}>Sources:</span>
+                  {msg.sources.slice(0, 3).map((src, idx) => (
+                    <span key={`${src.title}-${idx}`} className={styles.sourceTag}>
+                      {src.title}
+                    </span>
+                  ))}
+                </div>
               )}
             </div>
           </div>
@@ -130,30 +161,72 @@ const GideonChatPanel = ({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Suggested topics */}
-      <div className={styles.topicsSection}>
-        <span className={styles.topicsLabel}>Explore a topic</span>
-        <div className={styles.topicsGrid}>
-          {topics.map((topic) => (
-            <button
-              key={topic.id}
-              type="button"
-              className={styles.topicChip}
-              onClick={() => onSelectTopic(topic.id)}
-            >
-              {topic.label}
-            </button>
-          ))}
+      {/* Inline graceful error banner */}
+      {error && (
+        <div className={styles.errorBanner} role="alert">
+          <span>{error}</span>
+          <button
+            type="button"
+            className={styles.errorDismiss}
+            onClick={onClearError}
+            aria-label="Dismiss error"
+          >
+            <FaTimes />
+          </button>
         </div>
-      </div>
+      )}
 
-      {/* Clearly-marked v2 placeholder input (honest, non-misleading) */}
-      <div className={styles.inputFooter}>
-        <div className={styles.placeholderInput} aria-disabled="true">
-          <FaLock className={styles.lockIcon} aria-hidden="true" />
-          <span>AI chat (LLM + RAG) coming in v2 — pick a topic above</span>
+      {/* Suggested conversation starters (shown before first visitor message) */}
+      {!hasConversationStarted && starters.length > 0 && (
+        <div className={styles.startersSection}>
+          <span className={styles.startersLabel}>Try asking</span>
+          <div className={styles.startersGrid}>
+            {starters.map((starter) => (
+              <button
+                key={starter.id}
+                type="button"
+                className={styles.starterChip}
+                disabled={isLoading}
+                onClick={() => handleStarterClick(starter.label)}
+              >
+                {starter.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Live message composer */}
+      <form className={styles.composer} onSubmit={handleSubmit}>
+        <input
+          ref={inputRef}
+          type="text"
+          className={styles.textInput}
+          value={inputValue}
+          onChange={(e) => {
+            if (error) onClearError();
+            setInputValue(e.target.value);
+          }}
+          placeholder="Ask Gideon about Sheri or his projects..."
+          maxLength={MAX_VISITOR_MESSAGE_LENGTH}
+          disabled={isLoading}
+          aria-label="Ask Gideon a question"
+        />
+        <button
+          type="submit"
+          className={styles.sendBtn}
+          disabled={isLoading || trimmedLength === 0}
+          aria-label="Send message"
+          title="Send message"
+        >
+          <FaPaperPlane />
+        </button>
+      </form>
+      {remainingChars <= 100 && (
+        <div className={styles.charCount} aria-live="polite">
+          {remainingChars} characters left
+        </div>
+      )}
     </section>
   );
 };

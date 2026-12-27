@@ -1,92 +1,44 @@
-import { profileData } from '../../data/profile';
-import { homeData } from '../../data/home';
-import { capabilitiesData } from '../../data/capabilities';
-import { contactData } from '../../data/contact';
+import { SessionContextManager } from '../chat/sessionManager';
+import { ConversationController } from '../chat/conversationController';
 
 export const GIDEON_GREETING =
-  "Hey! I'm Gideon. Welcome! Want to explore Sheri's work together?";
+  "Hey! I'm Gideon. Welcome! I'm Sheri's little companion. Curious about him or his projects? Ask away!";
 
-export const GIDEON_INTRO =
-  "I'm your portfolio guide — rule-based in v1, with an AI + RAG brain planned for v2. Pick a topic below to explore!";
-
-export const GIDEON_TOPICS = [
-  {
-    id: 'about',
-    label: 'About Sheri',
-    route: '/about',
-    actionLabel: 'Open About Page',
-    reply: () =>
-      `Vaijayanth Sheri is an Energy Systems Engineer working at Stadtwerke München (SWM) in Germany, supporting utility infrastructure data foundations and asset simulation. He is currently pursuing an MSc in Hydrogen Technology at TH Rosenheim after completing his Master's in Renewable Energy Systems.`,
-  },
-  {
-    id: 'projects',
-    label: 'Explore projects',
-    route: '/projects',
-    actionLabel: 'Browse All Projects',
-    reply: () => {
-      const highlights = homeData.selectedWork
-        .slice(0, 3)
-        .map((p) => `• ${p.name}: ${p.oneLiner}`)
-        .join('\n');
-      return `Here are a few standout builds in the portfolio:\n${highlights}\n\nWant to jump straight to the Projects page?`;
-    },
-  },
-  {
-    id: 'experience',
-    label: 'Work experience',
-    route: '/about',
-    actionLabel: 'View Experience',
-    reply: () => {
-      const roles = profileData.experience.roles
-        .map((r) => `• ${r.title} — ${r.role} (${r.date})`)
-        .join('\n');
-      return `Here's Sheri's track record:\n${roles}`;
-    },
-  },
-  {
-    id: 'skills',
-    label: 'Technical skills',
-    route: '/capabilities',
-    actionLabel: 'Explore Capabilities',
-    reply: () => {
-      const domains = capabilitiesData
-        .slice(0, 4)
-        .map((c) => `• ${c.title} (${c.tags.slice(0, 3).join(', ')})`)
-        .join('\n');
-      return `Core engineering & software capabilities:\n${domains}`;
-    },
-  },
-  {
-    id: 'contact',
-    label: 'Get in touch',
-    route: '/contact',
-    actionLabel: 'Go to Contact',
-    reply: () =>
-      `Sheri is open to full-time opportunities and collaborations in energy system modelling, utility analytics, and digital energy tools. You can reach him at ${contactData.contactInfo.email} or via the Contact page.`,
-  },
+export const GIDEON_STARTERS = [
+  { id: 'who-is-sheri', label: 'Who is Sheri?' },
+  { id: 'what-he-works-on', label: 'What does he work on?' },
+  { id: 'show-projects', label: 'Show me his projects.' },
+  { id: 'engineering-exp', label: 'Tell me about his engineering experience.' },
 ];
 
 export class InteractionManager {
-  constructor({ onNavigate } = {}) {
+  constructor({ onNavigate, controller, sessionManager } = {}) {
     this.onNavigate = onNavigate;
+    this.controller = controller || new ConversationController();
+    this.session = sessionManager || new SessionContextManager();
+
     this.isOpen = false;
+    this.isLoading = false;
+    this.error = null;
     this.messages = [
       {
         id: 'welcome',
         sender: 'gideon',
         text: GIDEON_GREETING,
+        sources: [],
+        isStreaming: false,
       },
     ];
-    this.activeTopicId = null;
     this.listeners = new Set();
   }
 
   getSnapshot() {
     return {
       isOpen: this.isOpen,
+      isLoading: this.isLoading,
+      error: this.error,
       messages: this.messages,
-      activeTopicId: this.activeTopicId,
-      topics: GIDEON_TOPICS,
+      starters: GIDEON_STARTERS,
     };
   }
 
@@ -107,31 +59,98 @@ export class InteractionManager {
     else this.open();
   }
 
-  selectTopic(topicId) {
-    const topic = GIDEON_TOPICS.find((t) => t.id === topicId);
-    if (!topic) return;
+  clearError() {
+    if (!this.error) return;
+    this.error = null;
+    this._emit();
+  }
 
-    this.activeTopicId = topic.id;
-    const timestamp = Date.now();
+  async sendMessage(text, { activeZone = null } = {}) {
+    const trimmed = typeof text === 'string' ? text.trim() : '';
+    if (!trimmed) {
+      this.error = 'Please type a question for Gideon first.';
+      this._emit();
+      return;
+    }
+
+    if (this.isLoading) return;
+
+    this.error = null;
+    this.isLoading = true;
+
+    const now = Date.now();
+    const userMsgId = `visitor-${now}`;
+    const gideonMsgId = `gideon-${now + 1}`;
+    const historyBeforeSend = this.session.getHistory();
 
     this.messages = [
       ...this.messages,
       {
-        id: `user-${timestamp}`,
+        id: userMsgId,
         sender: 'visitor',
-        text: topic.label,
+        text: trimmed,
+        sources: [],
+        isStreaming: false,
       },
       {
-        id: `gideon-${timestamp + 1}`,
+        id: gideonMsgId,
         sender: 'gideon',
-        text: topic.reply(),
-        action: topic.route
-          ? { label: topic.actionLabel, route: topic.route }
-          : null,
+        text: '',
+        sources: [],
+        isStreaming: true,
       },
     ];
-
     this._emit();
+
+    const updateGideonMsg = (updater) => {
+      this.messages = this.messages.map((m) => (m.id === gideonMsgId ? updater(m) : m));
+      this._emit();
+    };
+
+    const result = await this.controller.sendMessage({
+      message: trimmed,
+      history: historyBeforeSend,
+      activeZone,
+      sessionId: this.session.getSessionId(),
+      onSources: (sources) => {
+        updateGideonMsg((m) => ({ ...m, sources }));
+      },
+      onDelta: (chunk) => {
+        updateGideonMsg((m) => ({ ...m, text: m.text + chunk }));
+      },
+    });
+
+    this.isLoading = false;
+
+    if (result.aborted) {
+      return;
+    }
+
+    if (!result.ok) {
+      // Remove empty streaming placeholder and show graceful error message
+      this.messages = this.messages.filter((m) => m.id !== gideonMsgId);
+      this.error = result.error || 'Something went wrong. Please try again.';
+      this._emit();
+      return;
+    }
+
+    const finalText =
+      result.text || "Hmm, I didn't get a clear answer back. Could you try rephrasing that?";
+
+    updateGideonMsg((m) => ({
+      ...m,
+      text: finalText,
+      sources: result.sources || m.sources,
+      isStreaming: false,
+    }));
+
+    this.session.appendTurn('user', trimmed);
+    this.session.appendTurn('model', finalText);
+
+    if (result.partialError) {
+      this.error = result.partialError;
+      this._emit();
+    }
   }
 
   navigateTo(route) {
@@ -141,15 +160,25 @@ export class InteractionManager {
   }
 
   resetConversation() {
-    this.activeTopicId = null;
+    this.controller.abort();
+    this.session.reset();
+    this.isLoading = false;
+    this.error = null;
     this.messages = [
       {
         id: 'welcome',
         sender: 'gideon',
         text: GIDEON_GREETING,
+        sources: [],
+        isStreaming: false,
       },
     ];
     this._emit();
+  }
+
+  destroy() {
+    this.controller.abort();
+    this.listeners.clear();
   }
 
   subscribe(listener) {

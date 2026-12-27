@@ -1,0 +1,39 @@
+.wakeButton {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1090;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-family-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-fast);
+}
+
+.wakeButton:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.miniAvatar {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.label {
+  letter-spacing: 0.01em;
+}

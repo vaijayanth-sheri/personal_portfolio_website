@@ -6,7 +6,7 @@ import FocusText from '../components/core/FocusText';
 
 const Capabilities = () => {
   return (
-    <div className={styles.pageWrapper}>
+    <div className={styles.pageWrapper} data-gideon-zone="skills">
       <header className={styles.header}>
         <FocusText>
           <h1 className={styles.title}>Capabilities</h1>

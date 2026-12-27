@@ -1,0 +1,66 @@
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  min-width: 150px;
+  max-width: 230px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-hover);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-family-sans);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 2;
+  animation: bubblePop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alignCenter {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.alignLeft {
+  left: 0;
+  transform: none;
+}
+
+.alignRight {
+  right: 0;
+  transform: none;
+}
+
+.text {
+  display: block;
+}
+
+@keyframes bubblePop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.alignCenter {
+  animation-name: bubblePopCenter;
+}
+
+@keyframes bubblePopCenter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}

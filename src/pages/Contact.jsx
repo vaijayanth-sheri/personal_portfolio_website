@@ -8,7 +8,7 @@ const Contact = () => {
   const { statement, engagement, contactInfo, closing } = contactData;
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-gideon-zone="contact">
       <header className={styles.header}>
         <FocusText>
           <h1 className={styles.title}>{statement.title}</h1>

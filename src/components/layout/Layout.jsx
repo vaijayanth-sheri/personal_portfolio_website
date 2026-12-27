@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import GideonCompanion from '../gideon/GideonCompanion';
 import styles from './Layout.module.css';
 
 const Layout = () => {
@@ -16,6 +17,7 @@ const Layout = () => {
       </main>
       <ScrollRestoration />
       <Footer />
+      <GideonCompanion />
     </>
   );
 };

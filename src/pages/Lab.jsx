@@ -6,7 +6,7 @@ import FocusText from '../components/core/FocusText';
 
 const Lab = () => {
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-gideon-zone="lab">
       <header className={styles.header}>
         <FocusText>
           <motion.h2 

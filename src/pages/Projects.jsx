@@ -6,7 +6,7 @@ import FocusText from '../components/core/FocusText';
 
 const Projects = () => {
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-gideon-zone="projects">
       <header className={styles.header}>
         <FocusText>
           <h2 className={styles.title}>All Projects</h2>

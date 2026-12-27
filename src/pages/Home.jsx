@@ -32,7 +32,7 @@ const Home = () => {
     <div className={styles.container}>
 
       {/* 1 · Hero */}
-      <section className={styles.heroSection}>
+      <section className={styles.heroSection} data-gideon-zone="home">
         <motion.div
           className={styles.heroInner}
           initial={{ opacity: 0, x: -20 }}
@@ -67,7 +67,7 @@ const Home = () => {
       </section>
 
       {/* 1.5 · JobTracker Featured Tool */}
-      <section className={styles.jobTrackerSection}>
+      <section className={styles.jobTrackerSection} data-gideon-zone="projects">
         <motion.div
           className={styles.jobTrackerContainer}
           initial={{ opacity: 0, y: 30 }}

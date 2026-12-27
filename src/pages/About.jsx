@@ -9,7 +9,7 @@ const About = () => {
   return (
     <div className={styles.container}>
       {/* About Section */}
-      <section className={styles.section}>
+      <section className={styles.section} data-gideon-zone="about">
         <FocusText>
           <h2 className={styles.sectionTitle}>{about.title}</h2>
           <p className={styles.aboutText}>{about.content}</p>
@@ -17,7 +17,7 @@ const About = () => {
       </section>
 
       {/* Experience Section */}
-      <section className={styles.section}>
+      <section className={styles.section} data-gideon-zone="experience">
         <FocusText>
           <h2 className={styles.sectionTitle}>{experience.title}</h2>
         </FocusText>
@@ -55,7 +55,7 @@ const About = () => {
       </section>
 
       {/* Contact Section */}
-      <section className={styles.section} id="contact">
+      <section className={styles.section} id="contact" data-gideon-zone="contact">
         <FocusText>
           <h2 className={styles.sectionTitle}>{contact.title}</h2>
           <p className={styles.contactContent}>{contact.content}</p>

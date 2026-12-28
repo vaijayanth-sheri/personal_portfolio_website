@@ -2,7 +2,7 @@
 title: "Master Project Index"
 category: "projects"
 status: "needs-review"
-last_updated: "2026-12-27"
+last_updated: "2026-12-28"
 subject: "Vaijayanth Sheri"
 ---
 
@@ -23,6 +23,10 @@ This index catalogs all verified projects across Vaijayanth Sheri's portfolio, c
 
 | Project | Domain | Primary Stack | Timeframe | Document |
 |---|---|---|---|---|
+| **DeutschWerk — German Speaking Practice Platform** | EdTech / Language Learning | React 19, TypeScript, Vite, Tailwind CSS | 2026 | [deutschwerk.md](individual-projects/deutschwerk.md) |
+| **ADPD — Personal CV & Cover Letter Generator** | Career Tech / Productivity | Next.js 16, TypeScript, Python, Supabase | 2026 | [adpd-cv-maker.md](individual-projects/adpd-cv-maker.md) |
+| **Personal Expense Tracker & Runway Simulator** | Personal Finance / Desktop | Python, SQLite, HTML5 Canvas | 2026 | [personal-expense-tracker.md](individual-projects/personal-expense-tracker.md) |
+| **German Job Search Collector** | Career Tech / Data Scraping | Python, FastAPI, React, JobSpy, Docker | 2026 | [job-scraper.md](individual-projects/job-scraper.md) |
 | **Solar AutoLayout Engine** | Solar PV / GIS | Next.js, FastAPI, Shapely, Leaflet, PVGIS | 2026 | [solar-autolayout.md](individual-projects/solar-autolayout.md) |
 | **JobTracker & AI Career Assistant** | Career Tech / Full-Stack | Next.js 14, Supabase, PostgreSQL RLS, Gemini | 2026 | [job-tracker.md](individual-projects/job-tracker.md) |
 | **Jupyter Workflow Manager** | Developer Tooling | TypeScript, VS Code API, Node.js | 2026 | [jupyter-workflow-manager.md](individual-projects/jupyter-workflow-manager.md) |
@@ -46,6 +50,8 @@ This index catalogs all verified projects across Vaijayanth Sheri's portfolio, c
 |---|---|---|---|---|
 | **PVLib GUI — Solar Energy Yield Assessment** | Solar PV Modelling | Streamlit/PVLib/NASA POWER → React/FastAPI/PVLib *(evolving)* | 2024 – Present | [pvlib-gui.md](individual-projects/pvlib-gui.md) |
 | **Gideon Portfolio Companion** | Interactive Web Companion | React, Vite, CSS Modules, Finite-State Machine | Dec 2026 – Present | [gideon-portfolio-companion.md](individual-projects/gideon-portfolio-companion.md) |
+| **Gideon — Desktop Companion & Command Center** | Desktop Companion / Python | Python, PySide6 (Qt6), State Machines | 2026 | [gideon-desktop-companion.md](individual-projects/gideon-desktop-companion.md) |
+| **Closetly — Personal Digital Wardrobe** | Personal Productivity / UI | React 19, TypeScript, Vite, Tailwind CSS | 2026 | [closetly.md](individual-projects/closetly.md) |
 
 ## Experimental Prototypes
 
@@ -53,6 +59,7 @@ This index catalogs all verified projects across Vaijayanth Sheri's portfolio, c
 |---|---|---|---|---|
 | **SolarOps360** | Solar Lifecycle Digital Twin | `[NEEDS INPUT]` *(Python/Streamlit/Dash/PVLib/Modbus prototype vs. unverified React/Supabase claim)* | Ongoing (Lab) | [solarops-360.md](individual-projects/solarops-360.md) |
 | **Open Energy Grid Explorer** | Urban Grid Digital Twin | React, FastAPI, Leaflet, Asyncio | 2025 | [open-energy-grid-explorer.md](individual-projects/open-energy-grid-explorer.md) |
+| **Developer Pet — VS Code Desktop Companion** | Developer Tooling / IDE | TypeScript, VS Code API, WebSockets | 2026 | [developer-pet.md](individual-projects/developer-pet.md) |
 
 ## Ideas & Planned Projects
 

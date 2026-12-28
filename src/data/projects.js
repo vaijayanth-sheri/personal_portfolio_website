@@ -1,3 +1,9 @@
+import deutschwerkHome from '/media/DeutschWerk/homepage.png';
+import adpdHome from '/media/ADPD_CV_Maker/homepage.png';
+import expenseTrackerHome from '/media/Personal_Expense_Tracker/homepage.png';
+import jobScraperHome from '/media/Job_Scraper/homepage.png';
+import closetlyHome from '/media/Closetly/homepage.png';
+
 import jobTrackerHome from '/media/Job application tracker/homepage.png';
 import jobTrackerP1 from '/media/Job application tracker/page 1.png';
 import jobTrackerP2 from '/media/Job application tracker/page 2.png';
@@ -71,6 +77,196 @@ import postgresConsoleHome from '/media/Postgre console/hoempage.png';
 
 export const projectsData = [
   {
+    id: 'gideon',
+    title: 'Gideon — Desktop Companion & Command Center',
+    role: 'Desktop Software Engineer',
+    duration: '2026',
+    summary: 'A local-first pixel-art Windows desktop companion and interactive Command Center built in Python with PySide6, featuring autonomous movement, floating command bubbles, and a modular core ready for AI integration.',
+    impact: 'Delivered a complete, extensible desktop companion body ("Gideon\'s Office") with persistent tasks, live activity logs, and a clean GideonCore boundary ready for local or hybrid AI brain integration.',
+    tech: ['Python', 'PySide6', 'Qt', 'State Machines'],
+    techStackDetailed: {
+      'Desktop UI': 'PySide6 (Qt6), Frameless Transparent Window, System Tray',
+      'Architecture': 'Modular GideonCore Interface, Autonomous State Machine',
+      'Persistence': 'Local JSON State, Persistent Tasks & History Log',
+      'Testing': 'Pytest Automated Suite'
+    },
+    overview: 'Gideon is a local-first Windows desktop companion represented by an animated pixel-art character that lives directly on the desktop. Built with PySide6, the application delivers a complete interactive "Body" featuring autonomous horizontal walking, sprite flipping, inactivity sleep states, and tracking speech bubbles. Beyond desktop presence, Gideon includes a full Command Center ("Gideon\'s Office") with local slash-command chat, persistent task management, file previews, permissions boundaries, and a clean GideonCore interface designed for future AI brain and voice integration.',
+    features: [
+      '**Frameless Desktop Presence**: Transparent, always-on-top pixel-art character with persistent screen position, scale, and animation speed controls.',
+      '**Autonomous Behavior & States**: Smooth desktop walking with sprite flipping, ambient reactions, inactivity sleep transitions, and an interactive state tester.',
+      '**Tracking Speech & Command Bubbles**: Floating speech bubbles that follow Gideon across the screen alongside a double-click Quick Command popup.',
+      '**Gideon\'s Office Command Center**: Built-in local chat with slash commands (`/help`, `/walk`, `/sleep`, `/tasks`, `/status`), persistent task lists, live history logs, and system tray integration.'
+    ],
+    heroImage: 'https://placehold.co/1200x675/1e293b/e2e8f0?text=Gideon+Desktop+Companion',
+    gallery: [],
+    links: {
+      github: 'https://github.com/vaijayanth-sheri/gideon'
+    },
+  },
+  {
+    id: 'deutschwerk',
+    title: 'DeutschWerk — German Speaking Practice Platform',
+    role: 'Full-Stack Developer | Product Designer',
+    duration: '2026',
+    summary: 'A speaking-first A2–B1 German practice web platform built with React, TypeScript, and Vite, featuring a fixed structured JSON curriculum, deterministic browser-side grading, and zero-backend static deployment.',
+    impact: 'Transformed passive German grammar knowledge into structured, 40-minute speaking-focused practice sessions with instant browser grading and zero server or subscription overhead.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    techStackDetailed: {
+      'Frontend': 'React 19, TypeScript, Vite, Tailwind CSS v4, React Router',
+      'Content Engine': 'Version-Controlled Structured JSON Curriculum',
+      'Persistence': 'Zero-Backend Browser localStorage Progress',
+      'Quality & Testing': 'Vitest, ESLint, Strict TypeScript'
+    },
+    overview: 'DeutschWerk is a focused, distraction-free German language practice platform engineered to bridge the gap between passive A2–B1 comprehension and confident spoken fluency. Rather than relying on gamified clutter or heavy backends, it uses a version-controlled JSON content contract and a fixed curriculum sequence. Deterministic grammar and structure exercises are graded instantaneously in the browser, while progress is persisted locally in localStorage, allowing fast static hosting on Vercel.',
+    features: [
+      '**Speaking-First Fixed Curriculum**: Structured 40-minute practice sessions that treat grammar as a practical tool for spoken communication.',
+      '**Deterministic In-Browser Grading**: Instant client-side validation for structured exercises without requiring paid APIs or backend infrastructure.',
+      '**Version-Controlled Content Architecture**: Modular chapter definitions stored as validated JSON contracts with Vitest schema and loader tests.',
+      '**Minimal, Zero-Backend Design**: Fast static React 19 + Vite deployment with lightweight localStorage completion tracking and accessible typography.'
+    ],
+    heroImage: deutschwerkHome,
+    gallery: [deutschwerkHome],
+    links: {
+      demo: 'https://deutschwerk-two.vercel.app',
+      github: 'https://github.com/vaijayanth-sheri/deutschwerk'
+    },
+  },
+  {
+    id: 'adpd-cv-maker',
+    title: 'ADPD — Personal CV & Cover Letter Generator',
+    role: 'Full-Stack Developer',
+    duration: '2026',
+    summary: 'A full-stack document personalization dashboard that maps structured Markdown content into professionally formatted DOCX templates for CVs and cover letters without breaking layout fidelity.',
+    impact: 'Reduced repetitive CV and cover letter customization from 20–30 minutes per application to under 60 seconds while preserving 100% of original DOCX typography and formatting.',
+    tech: ['Next.js', 'TypeScript', 'Python', 'Supabase'],
+    techStackDetailed: {
+      'Frontend': 'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion',
+      'Backend Engine': 'Python, DOCX Template Processor, Placeholder Extractor',
+      'Storage': 'Supabase',
+      'Workflow': 'Deterministic Markdown-to-DOCX Personalization'
+    },
+    overview: 'The Application Document Personalization Dashboard (ADPD) eliminates manual word-processor editing during job applications. Instead of relying on unpredictable AI reformatting, ADPD stores professionally designed DOCX templates and deterministically injects structured updates parsed from Markdown files. A Next.js 16 and Framer Motion frontend pairs with a Python DOCX processing backend to extract placeholders, apply targeted content updates, and export ready-to-send application documents in seconds.',
+    features: [
+      '**Deterministic DOCX Personalization**: Automatically injects structured Markdown content into pre-styled DOCX templates while strictly preserving margins, fonts, and layout.',
+      '**Automated Placeholder Extraction**: Python backend parses template files to discover and map dynamic fields for CVs and cover letters.',
+      '**Modern Interactive Dashboard**: Built with Next.js 16, React 19, Tailwind CSS v4, and Framer Motion for a fast, fluid document workflow.',
+      '**Cloud Template Management**: Integrates Supabase to organize reusable templates and personalized application variants.'
+    ],
+    heroImage: adpdHome,
+    gallery: [adpdHome],
+    links: {
+      demo: 'https://adpd-personal-cv-maker.vercel.app',
+      github: 'https://github.com/vaijayanth-sheri/ADPD_personal_CV_maker'
+    },
+  },
+  {
+    id: 'personal-expense-tracker',
+    title: 'Personal Expense Tracker & Runway Simulator',
+    role: 'Desktop Software Engineer',
+    duration: '2026',
+    summary: 'A minimalist, 100% local Euro-first personal finance and scenario forecasting desktop app for Windows, built with Python\'s standard library, SQLite, and pure HTML5 Canvas projections.',
+    impact: 'Delivered instant 12-month financial runway and salary scenario simulations in a ~25 MB RAM footprint with zero cloud dependencies, zero npm bloat, and strict local data privacy.',
+    tech: ['Python', 'SQLite', 'HTML', 'CSS'],
+    techStackDetailed: {
+      'Backend': 'Python Standard Library, Built-in SQLite',
+      'Frontend': 'Borderless Windows App Window, Pure HTML5 Canvas Charts',
+      'Data & Privacy': '100% Local SQLite Storage, 1-Click CSV Export',
+      'Performance': 'Zero External Dependencies (~25 MB RAM, < 10 MB Disk)'
+    },
+    overview: 'Personal Expense Tracker is a privacy-first Windows desktop application designed for Euro-based personal finance management and forward-looking cash-flow simulation. Engineered with zero third-party frameworks, it runs on Python\'s standard library and local SQLite storage, launching in a dedicated borderless app window. Users can track expenses, monitor KPIs, and interactively simulate salary changes or recurring cost adjustments with real-time 12-month Canvas trajectory graphs.',
+    features: [
+      '**100% Local & Privacy-Protected**: Stores all financial records in a local SQLite database (`expenses.db`) with zero cloud sync or external telemetry.',
+      '**Runway & Salary Scenario Simulator**: Models exact monthly salary scenarios, fixed recurring costs, and discretionary spending to calculate live financial runway.',
+      '**Pure Canvas 12-Month Projections**: Renders real-time baseline vs. simulated trajectory graphs directly on HTML5 Canvas without heavy charting libraries.',
+      '**Ultra-Lightweight Standalone App**: Runs in under 25 MB RAM and 10 MB disk space with a borderless Windows app shell and 1-click CSV export.'
+    ],
+    heroImage: expenseTrackerHome,
+    gallery: [expenseTrackerHome],
+    links: {
+      github: 'https://github.com/vaijayanth-sheri/personal-expense-tracker'
+    },
+  },
+  {
+    id: 'job-scraper',
+    title: 'German Job Search Collector',
+    role: 'Full-Stack Developer',
+    duration: '2026',
+    summary: 'A Python, FastAPI, and React web application powered by JobSpy that aggregates live German job postings across boards, displays filterable results, and exports clean CSV datasets.',
+    impact: 'Streamlined multi-board German job discovery by combining asynchronous FastAPI scraping, configurable YAML search parameters, and one-click CSV export in a single Dockerized app.',
+    tech: ['Python', 'FastAPI', 'React', 'Docker'],
+    techStackDetailed: {
+      'Backend': 'FastAPI, Python, JobSpy, Pandas, BeautifulSoup4',
+      'Frontend': 'React, Async Job Status Polling, Results Table',
+      'Configuration': 'YAML Multi-Source Config, CLI & Web Interfaces',
+      'Deployment': 'Docker, Hugging Face Spaces'
+    },
+    overview: 'German Job Search Collector is a lightweight full-stack tool built to automate job hunting across German job boards. Backed by FastAPI and the JobSpy library, it exposes both a CLI (`search_jobs.py`) and an asynchronous REST API that powers a React frontend. Users can configure keywords, locations, distance, freshness windows, and target sources (LinkedIn and Indeed), track live search progress, inspect structured results in a web table, and download clean CSV exports.',
+    features: [
+      '**Multi-Board Live Aggregation**: Pulls live German job listings from LinkedIn and Indeed via JobSpy with configurable distance, recency, and per-source limits.',
+      '**Asynchronous FastAPI Pipeline**: Manages background search jobs via REST endpoints (`/api/searches`) with live status polling and structured result retrieval.',
+      '**Dual CLI & Web Interfaces**: Supports quick command-line scraping with YAML configuration alongside an interactive React web table.',
+      '**Clean CSV Export & Docker Deployment**: Outputs normalized Pandas-backed CSV files and ships as a containerized Hugging Face Space.'
+    ],
+    heroImage: jobScraperHome,
+    gallery: [jobScraperHome],
+    links: {
+      demo: 'https://huggingface.co/spaces/Vaijayanth-sheri/Job_scraper',
+      github: 'https://github.com/vaijayanth-sheri/job_scraper'
+    },
+  },
+  {
+    id: 'closetly',
+    title: 'Closetly — Personal Digital Wardrobe',
+    role: 'Frontend Engineer | UI Designer',
+    duration: '2026',
+    summary: 'A responsive React 19 and TypeScript digital wardrobe web application for organizing, filtering, and browsing personal clothing collections across categories, colors, seasons, and occasions.',
+    impact: 'Created a clean, mobile-first wardrobe management experience with instant multi-facet filtering, accessible item detail modals, and persistent client-side favorites.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    techStackDetailed: {
+      'Frontend': 'React 19, TypeScript, Vite, Tailwind CSS v4, Lucide React',
+      'Data Layer': 'Structured JSON Wardrobe Catalog, SVG Studio Assets',
+      'Persistence': 'Client-Side localStorage Favourites',
+      'UX & Layout': 'Responsive Multi-Column Grid, Mobile Bottom Nav & Modals'
+    },
+    overview: 'Closetly is a personal digital wardrobe platform designed to make organizing and browsing a clothing collection effortless on both desktop and mobile. Built with React 19, TypeScript, and Tailwind CSS v4, the application features a responsive navigation shell, a multi-column wardrobe gallery with lazy-loaded imagery, and rich multi-facet filtering across categories, color swatches, seasons, and occasions. Accessible detail modals and localStorage-backed favorites complete the core wardrobe foundation.',
+    features: [
+      '**Multi-Facet Wardrobe Filtering**: Combine category tabs, multi-select color swatches, season, occasion, and instant full-text search across item metadata.',
+      '**Responsive Adaptive Shell**: Desktop top navigation and mobile bottom navigation paired with a 2/3/4-column responsive clothing grid.',
+      '**Accessible Item Detail Modals**: Full-screen sheet on mobile and centered two-column modal on desktop with graceful image fallbacks.',
+      '**Persistent Favourites & Sorting**: LocalStorage-backed favourites toggle with a dedicated filter plus sorting by recently added or alphabetical order.'
+    ],
+    heroImage: closetlyHome,
+    gallery: [closetlyHome],
+    links: {},
+  },
+  {
+    id: 'developer-pet',
+    title: 'Developer Pet — VS Code Desktop Companion',
+    role: 'VS Code Extension Engineer',
+    duration: '2026',
+    summary: 'A TypeScript VS Code extension and desktop companion workspace using WebSockets and a custom communication protocol to pair an interactive pet with the developer\'s IDE.',
+    impact: 'Bridged editor activity with a real-time desktop companion via a decoupled WebSocket architecture and an integrated VS Code Activity Bar control panel.',
+    tech: ['TypeScript', 'VS Code API', 'WebSockets', 'Node.js'],
+    techStackDetailed: {
+      'Extension': 'TypeScript, VS Code Extension API, Webview Control Panel',
+      'Communication': 'WebSockets (ws), Custom Protocol Specification',
+      'Companion App': 'Standalone Desktop Pet App Workspace',
+      'Architecture': 'Event-Driven Behavior Engine & Sprite State System'
+    },
+    overview: 'Developer Pet (AI_Pet) is a multi-package TypeScript workspace combining a custom VS Code extension with a standalone desktop companion app. The extension registers a dedicated Activity Bar webview control panel and communicates with the desktop pet process over WebSockets (`ws`) using a documented communication protocol. Designed around a modular behavior guide and sprite state system, it explores ambient, reactive developer companions directly linked to the IDE.',
+    features: [
+      '**VS Code Webview Control Panel**: Custom Activity Bar container and webview panel for launching and controlling the companion directly inside VS Code.',
+      '**Real-Time WebSocket Bridge**: Decoupled `ws` communication layer linking IDE events to the standalone desktop pet application.',
+      '**Documented Protocol & Behavior Spec**: Architected with explicit technical design, behavior state guides, and communication protocol specifications.',
+      '**Monorepo Workspace Tooling**: Unified npm scripts to install, compile, and run both the VS Code extension and desktop pet app.'
+    ],
+    heroImage: 'https://placehold.co/1200x675/1e293b/e2e8f0?text=Developer+Pet+VS+Code+Companion',
+    gallery: [],
+    links: {
+      github: 'https://github.com/vaijayanth-sheri/AI_Pet'
+    },
+  },
+  {
     id: 'job-tracker',
     title: 'JobTracker & AI Career Assistant',
     role: 'Full-Stack Developer',
@@ -99,7 +295,8 @@ export const projectsData = [
       jobTrackerP4
     ],
     links: { 
-      demo: 'https://job-application-tracker-tan-seven.vercel.app/dashboard'
+      demo: 'https://job-application-tracker-tan-seven.vercel.app/dashboard',
+      github: 'https://github.com/vaijayanth-sheri/Job_Application_Tracker'
     },
   },
   {
@@ -126,7 +323,7 @@ export const projectsData = [
     heroImage: solarAutoImg,
     gallery: [solarAutoP1, solarAutoP2],
     links: { 
-      demo: 'https://solar-auto-layout-pdnoenf7l-sherivaijayanth-9859s-projects.vercel.app/',
+      demo: 'https://solar-auto-layout.vercel.app',
       github: 'https://github.com/vaijayanth-sheri/Solar_AutoLayout' 
     },
   },
@@ -504,7 +701,10 @@ export const projectsData = [
     ],
     heroImage: pypsaResultsHome,
     gallery: [pypsaResultsHome, pypsaResultsP1, pypsaResultsP2, pypsaResultsP3, pypsaResultsP4],
-    links: {}
+    links: {
+      demo: 'https://huggingface.co/spaces/Vaijayanth-sheri/PyPSA-Results-Dashboard',
+      github: 'https://github.com/vaijayanth-sheri/PyPSA_Results_Dashboard'
+    }
   },
   {
     id: 'postgres-console',
@@ -556,7 +756,10 @@ export const projectsData = [
     ],
     heroImage: gridExplorerHome,
     gallery: [gridExplorerHome],
-    links: {}
+    links: {
+      demo: 'https://open-energy-grid-explorer.vercel.app',
+      github: 'https://github.com/vaijayanth-sheri/open-energy-grid-explorer'
+    }
   },
   {
     id: 'inverter-optimizer',
